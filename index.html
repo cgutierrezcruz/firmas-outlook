@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>Firmas Outlook - Piloto</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            padding: 30px;
+        }
+
+        .contenedor {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            max-width: 650px;
+            margin: auto;
+        }
+
+        h1 {
+            color: #003366;
+        }
+
+        .estado {
+            color: green;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="contenedor">
+
+    <h1>Gestor de Firmas Institucionales</h1>
+
+    <h3>Microsoft 365 - Exchange Online</h3>
+
+    <p>
+        Sistema de firmas corporativas
+        desarrollado para Outlook.
+    </p>
+
+    <p class="estado">
+        Servidor web funcionando correctamente.
+    </p>
+
+    <hr>
+
+    <h3>Estado del proyecto</h3>
+
+    <p>GitHub Pages: Activo</p>
+    <p>Microsoft Graph: Pendiente de integración</p>
+    <p>Complemento Outlook: Pendiente de instalación</p>
+
+    <button type="button" onclick="probarSistema()">
+        Probar JavaScript
+    </button>
+
+    <p id="resultado"></p>
+
+</div>
+
+<script>
+function probarSistema() {
+    document.getElementById("resultado").textContent =
+        "JavaScript funcionando correctamente.";
+}
+</script>
+
+</body>
+</html>
