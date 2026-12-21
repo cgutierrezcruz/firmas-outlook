@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>Firmas Outlook - Piloto</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            padding: 30px;
+        }
+
+        .contenedor {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            max-width: 650px;
+            margin: auto;
+        }
+
+        h1 {
+            color: #003366;
+        }
+
+        .estado {
+            color: green;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="contenedor">
+
+    <h1>Firmas Outlook - Piloto</h1>
+
+    <h3>Ministerio del Interior</h3>
+
+    <p class="estado">
+        Aplicación web funcionando correctamente.
+    </p>
+
+    <hr>
+
+    <h3>Configuración del piloto</h3>
+
+    <p>Microsoft Entra ID: Registrado</p>
+    <p>Microsoft Graph: User.Read configurado</p>
+    <p>Complemento Outlook: En desarrollo</p>
+
+    <button type="button" onclick="probar()">
+        Verificar JavaScript
+    </button>
+
+    <p id="resultado"></p>
+
+</div>
+
+<script>
+function probar() {
+    document.getElementById("resultado").textContent =
+        "Sistema preparado para integrar Office.js.";
+}
+</script>
+
+</body>
+</html>
