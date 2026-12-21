@@ -33,7 +33,7 @@ jobs:
       - name: Subir archivos
         uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: ./public
 
       - name: Publicar
         id: deployment
