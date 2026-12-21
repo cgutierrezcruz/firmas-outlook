@@ -15,9 +15,10 @@ async function insertarFirma(event) {
         ).toLowerCase();
 
         if (correo !== "cgutierrezc@mininter.gob.pe") {
-            console.log("Usuario fuera del piloto");
-            return;
-        }
+    console.log("Usuario fuera del piloto");
+    event.completed();
+    return;
+}
 
         const firma = generarFirma(usuario);
 
