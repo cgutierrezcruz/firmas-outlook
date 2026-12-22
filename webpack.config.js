@@ -3,10 +3,13 @@ const path = require("path");
 module.exports = {
     mode: "production",
 
-    entry: "./src/autorun.js",
+    entry: {
+        autorun: "./src/autorun.js",
+        taskpane: "./src/taskpane.js"
+    },
 
     output: {
-        filename: "autorun.bundle.js",
+        filename: "[name].bundle.js",
         path: path.resolve(__dirname, "public"),
         clean: false
     },
