@@ -1,1 +1,191 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OfficeApp
+  xmlns="http://schemas.microsoft.com/office/appforoffice/1.1"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xmlns:bt="http://schemas.microsoft.com/office/officeappbasictypes/1.0"
+  xmlns:mailappor="http://schemas.microsoft.com/office/mailappversionoverrides"
+  xsi:type="MailApp">
 
+  <Id>b8c8a5f1-4e72-4c93-9a1d-6f2e7b8c9031</Id>
+
+  <Version>1.0.0.0</Version>
+  <ProviderName>MININTER - Piloto</ProviderName>
+  <DefaultLocale>es-PE</DefaultLocale>
+
+  <DisplayName DefaultValue="Firmas Outlook - Piloto"/>
+
+  <Description
+    DefaultValue="Complemento piloto de firmas institucionales automáticas"/>
+
+  <IconUrl
+    DefaultValue="https://cgutierrezcruz.github.io/firmas-outlook/icon-64.png"/>
+
+  <HighResolutionIconUrl
+    DefaultValue="https://cgutierrezcruz.github.io/firmas-outlook/icon-128.png"/>
+
+  <SupportUrl
+    DefaultValue="https://cgutierrezcruz.github.io/firmas-outlook/"/>
+
+  <AppDomains>
+    <AppDomain>https://cgutierrezcruz.github.io</AppDomain>
+  </AppDomains>
+
+  <Hosts>
+    <Host Name="Mailbox"/>
+  </Hosts>
+
+  <Requirements>
+    <Sets DefaultMinVersion="1.1">
+      <Set Name="Mailbox"/>
+    </Sets>
+  </Requirements>
+
+  <FormSettings>
+    <Form xsi:type="ItemRead">
+      <DesktopSettings>
+        <SourceLocation
+          DefaultValue="https://cgutierrezcruz.github.io/firmas-outlook/taskpane.html"/>
+        <RequestedHeight>250</RequestedHeight>
+      </DesktopSettings>
+    </Form>
+  </FormSettings>
+
+  <Permissions>ReadWriteItem</Permissions>
+
+  <Rule xsi:type="RuleCollection" Mode="Or">
+    <Rule
+      xsi:type="ItemIs"
+      ItemType="Message"
+      FormType="Read"/>
+  </Rule>
+
+  <DisableEntityHighlighting>true</DisableEntityHighlighting>
+
+  <VersionOverrides
+    xmlns="http://schemas.microsoft.com/office/mailappversionoverrides"
+    xsi:type="VersionOverridesV1_0">
+
+    <VersionOverrides
+      xmlns="http://schemas.microsoft.com/office/mailappversionoverrides/1.1"
+      xsi:type="VersionOverridesV1_1">
+
+      <Requirements>
+        <bt:Sets DefaultMinVersion="1.10">
+          <bt:Set Name="Mailbox"/>
+        </bt:Sets>
+      </Requirements>
+
+      <Hosts>
+        <Host xsi:type="MailHost">
+
+          <Runtimes>
+            <Runtime resid="Autorun">
+              <Override
+                type="javascript"
+                resid="RuntimeJs"/>
+            </Runtime>
+          </Runtimes>
+
+          <DesktopFormFactor>
+
+            <FunctionFile resid="Autorun"/>
+
+            <ExtensionPoint
+              xsi:type="MessageComposeCommandSurface">
+
+              <OfficeTab id="TabDefault">
+                <Group id="FirmaGroup">
+
+                  <Label resid="GroupLabel"/>
+
+                  <Control
+                    xsi:type="Button"
+                    id="AbrirPanelFirma">
+
+                    <Label resid="ButtonLabel"/>
+
+                    <Supertip>
+                      <Title resid="ButtonLabel"/>
+                      <Description resid="ButtonDescription"/>
+                    </Supertip>
+
+                    <Icon>
+                      <bt:Image size="16" resid="Icon64"/>
+                      <bt:Image size="32" resid="Icon64"/>
+                      <bt:Image size="80" resid="Icon128"/>
+                    </Icon>
+
+                    <Action xsi:type="ShowTaskpane">
+                      <SourceLocation resid="TaskpaneUrl"/>
+                    </Action>
+
+                  </Control>
+
+                </Group>
+              </OfficeTab>
+
+            </ExtensionPoint>
+
+            <ExtensionPoint xsi:type="LaunchEvent">
+              <LaunchEvents>
+                <LaunchEvent
+                  Type="OnNewMessageCompose"
+                  FunctionName="insertarFirma"/>
+              </LaunchEvents>
+
+              <SourceLocation resid="Autorun"/>
+            </ExtensionPoint>
+
+          </DesktopFormFactor>
+
+        </Host>
+      </Hosts>
+
+      <Resources>
+
+        <bt:Images>
+          <bt:Image
+            id="Icon64"
+            DefaultValue="https://cgutierrezcruz.github.io/firmas-outlook/icon-64.png"/>
+
+          <bt:Image
+            id="Icon128"
+            DefaultValue="https://cgutierrezcruz.github.io/firmas-outlook/icon-128.png"/>
+        </bt:Images>
+
+        <bt:Urls>
+          <bt:Url
+            id="TaskpaneUrl"
+            DefaultValue="https://cgutierrezcruz.github.io/firmas-outlook/taskpane.html"/>
+
+          <bt:Url
+            id="Autorun"
+            DefaultValue="https://cgutierrezcruz.github.io/firmas-outlook/autorun.html"/>
+
+          <bt:Url
+            id="RuntimeJs"
+            DefaultValue="https://cgutierrezcruz.github.io/firmas-outlook/autorun.bundle.js"/>
+        </bt:Urls>
+
+        <bt:ShortStrings>
+          <bt:String
+            id="GroupLabel"
+            DefaultValue="Firmas institucionales"/>
+
+          <bt:String
+            id="ButtonLabel"
+            DefaultValue="Configurar firma"/>
+        </bt:ShortStrings>
+
+        <bt:LongStrings>
+          <bt:String
+            id="ButtonDescription"
+            DefaultValue="Configurar la autenticación para la firma institucional automática"/>
+        </bt:LongStrings>
+
+      </Resources>
+
+    </VersionOverrides>
+  </VersionOverrides>
+
+</OfficeApp>
