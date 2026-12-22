@@ -2,15 +2,15 @@ import {
     createNestablePublicClientApplication
 } from "@azure/msal-browser";
 
+import { CONFIG } from "./config.js";
+
 const msalConfig = {
     auth: {
-        clientId: "ef2bb825-57ee-4f2e-8d92-17745935f2b4",
+        clientId: CONFIG.clientId,
         authority:
-            "https://login.microsoftonline.com/f5e55426-dcd5-4e84-a108-b49509d5ffd3"
+            `https://login.microsoftonline.com/${CONFIG.tenantId}`
     }
 };
-
-const scopes = ["User.Read"];
 
 let msalInstance = null;
 
@@ -30,15 +30,21 @@ export async function obtenerToken() {
 
     const cuentas = app.getAllAccounts();
 
-    if (cuentas.length === 0) {
+    const cuentaPiloto = cuentas.find(
+        cuenta =>
+            cuenta.username?.toLowerCase() ===
+            CONFIG.usuarioPiloto.toLowerCase()
+    );
+
+    if (!cuentaPiloto) {
         throw new Error(
-            "No existe una sesión autenticada."
+            "La cuenta piloto todavía no tiene una sesión autorizada."
         );
     }
 
     const resultado = await app.acquireTokenSilent({
-        scopes,
-        account: cuentas[0]
+        scopes: ["User.Read"],
+        account: cuentaPiloto
     });
 
     return resultado.accessToken;
@@ -48,8 +54,7 @@ export async function obtenerUsuario() {
     const token = await obtenerToken();
 
     const respuesta = await fetch(
-        "https://graph.microsoft.com/v1.0/me" +
-        "?$select=displayName,jobTitle,department,mail,businessPhones",
+        CONFIG.graphEndpoint,
         {
             headers: {
                 Authorization: `Bearer ${token}`
@@ -59,9 +64,23 @@ export async function obtenerUsuario() {
 
     if (!respuesta.ok) {
         throw new Error(
-            `Error Microsoft Graph: ${respuesta.status}`
+            `Microsoft Graph respondió: ${respuesta.status}`
         );
     }
 
-    return await respuesta.json();
+    const usuario = await respuesta.json();
+
+    const correo = (
+        usuario.mail ||
+        usuario.userPrincipalName ||
+        ""
+    ).toLowerCase();
+
+    if (correo !== CONFIG.usuarioPiloto.toLowerCase()) {
+        throw new Error(
+            "El usuario autenticado no corresponde al piloto."
+        );
+    }
+
+    return usuario;
 }
