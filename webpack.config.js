@@ -3,6 +3,12 @@ const path = require("path");
 module.exports = {
     mode: "production",
 
+    devtool: "source-map",
+
+    optimization: {
+        minimize: false
+    },
+
     entry: {
         autorun: "./src/autorun.js",
         taskpane: "./src/taskpane.js"
