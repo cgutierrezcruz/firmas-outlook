@@ -1,26 +1,20 @@
-import { obtenerUsuario } from "./auth.js";
-import { generarFirma } from "./firma.js";
-
 async function insertarFirma(event) {
     try {
-        console.log("Iniciando firma institucional");
+        console.log("Firmas Outlook: evento ejecutado");
 
-        const usuario = await obtenerUsuario();
-
-        // Restringir la prueba a la cuenta piloto.
-        const correo = (
-            usuario.mail ||
-            usuario.userPrincipalName ||
-            ""
-        ).toLowerCase();
-
-        if (correo !== "cgutierrezc@mininter.gob.pe") {
-    console.log("Usuario fuera del piloto");
-    event.completed();
-    return;
-}
-
-        const firma = generarFirma(usuario);
+        const firma = `
+            <div style="
+                font-family: Arial;
+                font-size: 12px;
+                color: #003366;
+            ">
+                <strong>FIRMA DE PRUEBA</strong>
+                <br>
+                Ministerio del Interior
+                <br>
+                Complemento Outlook funcionando
+            </div>
+        `;
 
         Office.context.mailbox.item.body.setSignatureAsync(
             firma,
@@ -33,7 +27,7 @@ async function insertarFirma(event) {
                     Office.AsyncResultStatus.Failed
                 ) {
                     console.error(
-                        "Error al insertar firma:",
+                        "Error de firma:",
                         resultado.error.message
                     );
                 }
@@ -42,13 +36,10 @@ async function insertarFirma(event) {
             }
         );
 
-        return;
-
     } catch (error) {
         console.error("Error:", error);
+        event.completed();
     }
-
-    event.completed();
 }
 
 Office.actions.associate(
