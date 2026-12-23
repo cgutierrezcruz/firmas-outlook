@@ -1,4 +1,5 @@
 function insertarFirma(event) {
+    debugger;
     try {
         Office.context.mailbox.item.notificationMessages
             .addAsync(
