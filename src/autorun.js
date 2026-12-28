@@ -1,27 +1,32 @@
-Office.onReady(function (info) {
-    console.log(
-        "FIRMAS PILOTO: Office.js inicializado",
-        info
-    );
-});
-
 console.log("FIRMAS PILOTO: JavaScript cargado");
 
 function insertarFirma(event) {
+
     console.log("FIRMAS PILOTO: Evento ejecutado");
 
-    try {
-        const item = Office.context.mailbox.item;
+    const firma = `
+        <div style="
+            font-family: Arial, sans-serif;
+            font-size: 12px;
+            color: #003366;
+        ">
+            <strong>FIRMA DE PRUEBA</strong>
+            <br>
+            Ministerio del Interior
+            <br>
+            Complemento Outlook funcionando
+        </div>
+    `;
 
-        item.notificationMessages.addAsync(
-            "firmaPiloto",
+    try {
+
+        Office.context.mailbox.item.body.setSignatureAsync(
+            firma,
             {
-                type: Office.MailboxEnums.ItemNotificationMessageType
-                    .InformationalMessage,
-                message: "Firmas Outlook: evento automático ejecutado",
-                persistent: false
+                coercionType: Office.CoercionType.Html
             },
             function (resultado) {
+
                 console.log(
                     "FIRMAS PILOTO: Resultado",
                     resultado.status
@@ -31,7 +36,10 @@ function insertarFirma(event) {
                     resultado.status ===
                     Office.AsyncResultStatus.Failed
                 ) {
-                    console.error(resultado.error.message);
+                    console.error(
+                        "Error al insertar firma:",
+                        resultado.error.message
+                    );
                 }
 
                 event.completed();
@@ -39,9 +47,17 @@ function insertarFirma(event) {
         );
 
     } catch (error) {
-        console.error("FIRMAS PILOTO:", error);
+
+        console.error(
+            "FIRMAS PILOTO: Error",
+            error
+        );
+
         event.completed();
     }
 }
 
-Office.actions.associate("insertarFirma", insertarFirma);
+Office.actions.associate(
+    "insertarFirma",
+    insertarFirma
+);
