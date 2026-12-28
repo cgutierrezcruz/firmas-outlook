@@ -1,31 +1,38 @@
-function insertarFirma(event) {
-    debugger;
-    try {
-        Office.context.mailbox.item.notificationMessages
-            .addAsync(
-                "firmaPiloto",
-                {
-                    type: Office.MailboxEnums.ItemNotificationMessageType
-                        .InformationalMessage,
-                    message: "Firmas Outlook: evento automático ejecutado",
-                    persistent: false
-                },
-                function (resultado) {
-                    if (
-                        resultado.status ===
-                        Office.AsyncResultStatus.Failed
-                    ) {
-                        console.error(
-                            "Error de notificación:",
-                            resultado.error.message
-                        );
-                    }
+console.log("FIRMAS PILOTO: JavaScript cargado");
 
-                    event.completed();
+function insertarFirma(event) {
+    console.log("FIRMAS PILOTO: Evento ejecutado");
+
+    try {
+        const item = Office.context.mailbox.item;
+
+        item.notificationMessages.addAsync(
+            "firmaPiloto",
+            {
+                type: Office.MailboxEnums.ItemNotificationMessageType
+                    .InformationalMessage,
+                message: "Firmas Outlook: evento automático ejecutado",
+                persistent: false
+            },
+            function (resultado) {
+                console.log(
+                    "FIRMAS PILOTO: Resultado",
+                    resultado.status
+                );
+
+                if (
+                    resultado.status ===
+                    Office.AsyncResultStatus.Failed
+                ) {
+                    console.error(resultado.error.message);
                 }
-            );
+
+                event.completed();
+            }
+        );
+
     } catch (error) {
-        console.error(error);
+        console.error("FIRMAS PILOTO:", error);
         event.completed();
     }
 }
