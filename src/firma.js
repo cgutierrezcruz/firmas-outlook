@@ -7,45 +7,45 @@ function escaparHTML(valor) {
         .replace(/'/g, "&#39;");
 }
 
-function generarFirma(usuario) {
+export function generarFirma(usuario) {
 
     const nombre = escaparHTML(usuario.displayName);
     const cargo = escaparHTML(usuario.jobTitle);
     const oficina = escaparHTML(usuario.department);
-    const correo = escaparHTML(usuario.mail);
+    const correo = escaparHTML(
+        usuario.mail || usuario.userPrincipalName
+    );
     const telefono = escaparHTML(
         usuario.businessPhones?.[0]
     );
 
     return `
-    <div style="
-        font-family: Arial, sans-serif;
-        font-size: 12px;
-        color: #333333;
-        line-height: 1.5;
-    ">
-
-        <strong style="
-            color: #003366;
-            font-size: 15px;
+        <div style="
+            font-family: Arial, sans-serif;
+            font-size: 12px;
+            color: #333333;
+            line-height: 1.5;
         ">
-            ${nombre}
-        </strong>
 
-        ${cargo ? `<br>${cargo}` : ""}
+            <strong style="
+                color: #003366;
+                font-size: 15px;
+            ">
+                ${nombre}
+            </strong>
 
-        ${oficina ? `<br>${oficina}` : ""}
+            ${cargo ? `<br>${cargo}` : ""}
 
-        <br><br>
+            ${oficina ? `<br>${oficina}` : ""}
 
-        <strong>
-            MINISTERIO DEL INTERIOR
-        </strong>
+            <br><br>
 
-        ${correo ? `<br>Correo: ${correo}` : ""}
+            <strong>MINISTERIO DEL INTERIOR</strong>
 
-        ${telefono ? `<br>Teléfono: ${telefono}` : ""}
+            ${correo ? `<br>Correo: ${correo}` : ""}
 
-    </div>
+            ${telefono ? `<br>Teléfono: ${telefono}` : ""}
+
+        </div>
     `;
 }
