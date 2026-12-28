@@ -12,39 +12,67 @@ export function generarFirma(usuario) {
     const nombre = escaparHTML(usuario.displayName);
     const cargo = escaparHTML(usuario.jobTitle);
     const oficina = escaparHTML(usuario.department);
-    const correo = escaparHTML(
-        usuario.mail || usuario.userPrincipalName
+
+    const oficinaGeneral = escaparHTML(
+        usuario.oficinaGeneral
     );
+
+    const direccion = escaparHTML(
+        usuario.officeLocation ||
+        "Plaza 30 de Agosto s/n Urb. Corpac - San Isidro, Lima"
+    );
+
     const telefono = escaparHTML(
-        usuario.businessPhones?.[0]
+        usuario.businessPhones?.[0] ||
+        "(01) 418-4030"
     );
+
+    const anexo = escaparHTML(usuario.anexo);
+    const celular = escaparHTML(usuario.mobilePhone);
+
+    const lineaTelefono = [
+        telefono ? `Telef.: ${telefono}` : "",
+        anexo ? `Anexo: ${anexo}` : "",
+        celular ? `Cel.: ${celular}` : ""
+    ].filter(Boolean).join(" ");
 
     return `
         <div style="
             font-family: Arial, sans-serif;
             font-size: 12px;
-            color: #333333;
-            line-height: 1.5;
+            line-height: 1.6;
+            color: #222222;
         ">
 
-            <strong style="
-                color: #003366;
-                font-size: 15px;
-            ">
-                ${nombre}
-            </strong>
+            <strong>${nombre}</strong>
 
             ${cargo ? `<br>${cargo}` : ""}
 
             ${oficina ? `<br>${oficina}` : ""}
 
+            ${oficinaGeneral
+                ? `<br>${oficinaGeneral}`
+                : ""}
+
+            ${direccion
+                ? `<br>Dirección: ${direccion}`
+                : ""}
+
+            ${lineaTelefono
+                ? `<br>${lineaTelefono}`
+                : ""}
+
+            <br>
+            Página Web:
+            <a href="https://www.mininter.gob.pe">
+                www.mininter.gob.pe
+            </a>
+
             <br><br>
 
-            <strong>MINISTERIO DEL INTERIOR</strong>
-
-            ${correo ? `<br>Correo: ${correo}` : ""}
-
-            ${telefono ? `<br>Teléfono: ${telefono}` : ""}
+            <strong>
+                PERÚ | Ministerio del Interior
+            </strong>
 
         </div>
     `;
