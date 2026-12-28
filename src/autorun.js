@@ -1,31 +1,26 @@
-Office.onReady(function (info) {
-    console.log(
-        "FIRMAS PILOTO: Office.js listo",
-        info
-    );
-});
+import { obtenerUsuario } from "./auth.js";
+import { generarFirma } from "./firma.js";
 
 console.log("FIRMAS PILOTO: JavaScript cargado");
 
-function insertarFirma(event) {
+Office.onReady(function (info) {
+    console.log("FIRMAS PILOTO: Office.js listo", info);
+});
+
+async function insertarFirma(event) {
 
     console.log("FIRMAS PILOTO: Evento ejecutado");
 
-    const firma = `
-        <div style="
-            font-family: Arial, sans-serif;
-            font-size: 12px;
-            color: #003366;
-        ">
-            <strong>FIRMA DE PRUEBA</strong>
-            <br>
-            Ministerio del Interior
-            <br>
-            Complemento Outlook funcionando
-        </div>
-    `;
-
     try {
+        const usuario = await obtenerUsuario();
+
+        console.log(
+            "FIRMAS PILOTO: Perfil obtenido",
+            usuario.displayName
+        );
+
+        const firma = generarFirma(usuario);
+
         Office.context.mailbox.item.body.setSignatureAsync(
             firma,
             {
@@ -52,8 +47,15 @@ function insertarFirma(event) {
             }
         );
 
+        return;
+
     } catch (error) {
-        console.error("FIRMAS PILOTO:", error);
+
+        console.error(
+            "FIRMAS PILOTO: Error",
+            error
+        );
+
         event.completed();
     }
 }
