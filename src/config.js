@@ -7,5 +7,15 @@ export const CONFIG = {
 
     graphEndpoint:
         "https://graph.microsoft.com/v1.0/me" +
-        "?$select=displayName,jobTitle,department,mail,businessPhones,userPrincipalName"
+        "?$select=" +
+        [
+            "displayName",
+            "jobTitle",
+            "department",
+            "officeLocation",
+            "businessPhones",
+            "mobilePhone",
+            "mail",
+            "userPrincipalName"
+        ].join(",")
 };
