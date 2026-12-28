@@ -19,7 +19,6 @@ function insertarFirma(event) {
     `;
 
     try {
-
         Office.context.mailbox.item.body.setSignatureAsync(
             firma,
             {
@@ -47,12 +46,7 @@ function insertarFirma(event) {
         );
 
     } catch (error) {
-
-        console.error(
-            "FIRMAS PILOTO: Error",
-            error
-        );
-
+        console.error("FIRMAS PILOTO:", error);
         event.completed();
     }
 }
