@@ -70,9 +70,18 @@ export function generarFirma(usuario) {
 
             <br><br>
 
-            <strong>
-                PERÚ | Ministerio del Interior
-            </strong>
+            <img
+                src="https://cgutierrezcruz.github.io/firmas-outlook/logo-mininter.jpg"
+                alt="Ministerio del Interior"
+                width="350"
+                style="
+                    width: 350px;
+                    max-width: 100%;
+                    height: auto;
+                    border: 0;
+                    display: block;
+                "
+            >
 
         </div>
     `;
