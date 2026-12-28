@@ -1,3 +1,10 @@
+Office.onReady(function (info) {
+    console.log(
+        "FIRMAS PILOTO: Office.js inicializado",
+        info
+    );
+});
+
 console.log("FIRMAS PILOTO: JavaScript cargado");
 
 function insertarFirma(event) {
