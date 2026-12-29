@@ -9,18 +9,41 @@ Office.onReady(function (info) {
 
 async function insertarFirma(event) {
 
+    const inicio = performance.now();
+
     console.log("FIRMAS PILOTO: Evento ejecutado");
+    console.log("FIRMAS PILOTO: Inicio de medición");
 
     try {
+
+        // 1. Obtener información del usuario
         const usuario = await obtenerUsuario();
+
+        const tiempoPerfil = performance.now() - inicio;
 
         console.log(
             "FIRMAS PILOTO: Perfil obtenido",
             usuario.displayName
         );
 
+        console.log(
+            "FIRMAS PILOTO: Tiempo para obtener perfil:",
+            Math.round(tiempoPerfil),
+            "ms"
+        );
+
+        // 2. Generar firma institucional
         const firma = generarFirma(usuario);
 
+        const tiempoGeneracion = performance.now() - inicio;
+
+        console.log(
+            "FIRMAS PILOTO: Tiempo hasta generar firma:",
+            Math.round(tiempoGeneracion),
+            "ms"
+        );
+
+        // 3. Insertar firma en Outlook
         Office.context.mailbox.item.body.setSignatureAsync(
             firma,
             {
@@ -28,9 +51,17 @@ async function insertarFirma(event) {
             },
             function (resultado) {
 
+                const tiempoTotal = performance.now() - inicio;
+
                 console.log(
                     "FIRMAS PILOTO: Resultado",
                     resultado.status
+                );
+
+                console.log(
+                    "FIRMAS PILOTO: Tiempo total:",
+                    Math.round(tiempoTotal),
+                    "ms"
                 );
 
                 if (
@@ -38,7 +69,7 @@ async function insertarFirma(event) {
                     Office.AsyncResultStatus.Failed
                 ) {
                     console.error(
-                        "Error al insertar firma:",
+                        "FIRMAS PILOTO: Error al insertar firma:",
                         resultado.error.message
                     );
                 }
@@ -47,13 +78,17 @@ async function insertarFirma(event) {
             }
         );
 
-        return;
-
     } catch (error) {
 
         console.error(
             "FIRMAS PILOTO: Error",
             error
+        );
+
+        console.log(
+            "FIRMAS PILOTO: Tiempo hasta error:",
+            Math.round(performance.now() - inicio),
+            "ms"
         );
 
         event.completed();
